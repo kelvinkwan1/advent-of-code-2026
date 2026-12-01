@@ -1,21 +1,20 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
-    }
+  fun part1(input: List<String>): Int {
+    val map: Map<String, Int> = input.groupingBy { it }.eachCount()
+    return map.entries.sortedBy { it.value }.reversed().subList(0, 3).map { it.key.toInt() }
+      .reduce { a, b -> a * b }
+  }
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+  fun part2(input: List<String>): Int {
+    return input.size
+  }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+  // Or read a large test input from the `src/Day01_test.txt` file:
+  val testInput = readInput("Day01_test")
+  part1(testInput).println()
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+  // Read the input from the `src/Day01.txt` file.
+  val input = readInput("Day01")
+  part1(input).println()
+  part2(input).println()
 }
