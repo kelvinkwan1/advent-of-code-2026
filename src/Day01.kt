@@ -6,7 +6,9 @@ fun main() {
   }
 
   fun part2(input: List<String>): Int {
-    return input.size
+    val map: Map<Long, Int> = input.groupingBy { it.toLong() }.eachCount()
+    return map.entries.sortedBy { it.value }.take(3).map { it.key }
+      .reduce { a, b -> a * b }.toInt()
   }
 
   // Or read a large test input from the `src/Day01_test.txt` file:
