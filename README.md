@@ -19,7 +19,7 @@ Puzzle inputs are placed in `src/DayXX.txt` (and optional sample inputs in `src/
 
 | Day | Solution | Stars | Key Concepts | Learnings |
 | --- | --- | --- | --- | --- |
-| 01 | [`Day01.kt`](src/Day01.kt) | ⬜⬜ | *(Not started)* | — |
+| 01 | [`Day01.kt`](src/Day01.kt) | ⭐⭐ | Frequency counting, Top-K / Bottom-K | [`day01.md`](learnings/day01.md) |
 
 ## Structure
 

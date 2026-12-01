@@ -6,7 +6,7 @@ Short, readable notes capturing problem-solving patterns, Kotlin idioms, diagram
 
 | Day | Patterns / Concepts | Key Kotlin Takeaway | Notes |
 | --- | --- | --- | --- |
-| — | *(Notes will be added as days are completed)* | — | — |
+| 01 | Frequency counting, Top-K / Bottom-K | `groupingBy().eachCount()`, `sortedByDescending`, `take`, `reduce` vs `fold` | [day01.md](day01.md) |
 
 ## Topic Cheat Sheets
 
