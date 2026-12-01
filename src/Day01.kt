@@ -1,8 +1,8 @@
 fun main() {
   fun part1(input: List<String>): Int {
-    val map: Map<String, Int> = input.groupingBy { it }.eachCount()
-    return map.entries.sortedBy { it.value }.reversed().subList(0, 3).map { it.key.toInt() }
-      .reduce { a, b -> a * b }
+    val map: Map<Long, Int> = input.groupingBy { it.toLong() }.eachCount()
+    return map.entries.sortedByDescending { it.value }.take(3).map { it.key }
+      .reduce { a, b -> a * b }.toInt()
   }
 
   fun part2(input: List<String>): Int {
