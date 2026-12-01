@@ -38,6 +38,7 @@ learnings/
 ```
 
 Useful Gradle commands:
+- Scaffold a new day: `./gradlew -q newDay` (auto-picks next day) or `./gradlew -q newDay -Pday=2`
 - Run a day: `./gradlew -q runDay -Pday=1` (also accepts `01` or `07_part1`)
 - Compile check: `./gradlew compileKotlin`
 

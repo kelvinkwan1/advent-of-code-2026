@@ -11,8 +11,10 @@ Puzzle inputs are placed in `src/DayXX.txt` (and optional sample inputs in `src/
 - **IntelliJ IDEA:** Open `src/DayXX.kt` and click the green Play button next to `fun main()`.
 - **Command line (Gradle):**
   ```bash
-  ./gradlew -q runDay -Pday=1      # runs src/Day01.kt
-  ./gradlew -q runDay -Pday=12     # runs src/Day12.kt
+  ./gradlew -q newDay               # scaffolds the next day (DayXX.kt + empty input files)
+  ./gradlew -q newDay -Pday=2       # scaffolds a specific day
+  ./gradlew -q runDay -Pday=1       # runs src/Day01.kt
+  ./gradlew -q runDay -Pday=12      # runs src/Day12.kt
   ```
 
 ## Progress
