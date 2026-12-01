@@ -1,25 +1,32 @@
-# advent-of-code-2026
+# Advent of Code 2026 — Kotlin
 
-Welcome to the Advent of Code[^aoc] Kotlin project created by [kelvinkwan1][github] using the [Advent of Code Kotlin Template][template] delivered by JetBrains.
+My [Advent of Code 2026][aoc] solutions and learning notes written in [Kotlin][kotlin], built from the JetBrains [Advent of Code Kotlin Template][template].
 
-In this repository, kelvinkwan1 is about to provide solutions for the puzzles using [Kotlin][kotlin] language.
+Alongside the code in `src/`, each completed day has a concise retrospective in [`learnings/`](learnings/README.md) covering algorithms, diagrams, Kotlin idioms, and lessons learned.
 
-If you're stuck with Kotlin-specific questions or anything related to this template, check out the following resources:
+## Running Solutions
 
-- [Kotlin docs][docs]
-- [Kotlin Slack][slack]
-- Template [issue tracker][issues]
+Puzzle inputs are placed in `src/DayXX.txt` (and optional sample inputs in `src/DayXX_test.txt`). All `src/**/*.txt` files are gitignored per Advent of Code guidelines.
 
+- **IntelliJ IDEA:** Open `src/DayXX.kt` and click the green Play button next to `fun main()`.
+- **Command line (Gradle):**
+  ```bash
+  ./gradlew -q runDay -Pday=1      # runs src/Day01.kt
+  ./gradlew -q runDay -Pday=12     # runs src/Day12.kt
+  ```
 
-[^aoc]:
-    [Advent of Code][aoc] – An annual event of Christmas-oriented programming challenges started December 2015.
-    Every year since then, beginning on the first day of December, a programming puzzle is published every day for twenty-five days.
-    You can solve the puzzle and provide an answer using the language of your choice.
+## Progress
+
+| Day | Solution | Stars | Key Concepts | Learnings |
+| --- | --- | --- | --- | --- |
+| 01 | [`Day01.kt`](src/Day01.kt) | ⬜⬜ | *(Not started)* | — |
+
+## Structure
+
+- [`src/`](src/) — Daily Kotlin solutions (`DayXX.kt`) and shared helpers (`Utils.kt`)
+- [`learnings/`](learnings/README.md) — Human-readable retrospectives, diagrams, and Kotlin takeaways
+- [`AGENTS.md`](AGENTS.md) — AI tutor & code-review guidelines (hints without spoilers)
 
 [aoc]: https://adventofcode.com
-[docs]: https://kotlinlang.org/docs/home.html
-[github]: https://github.com/kelvinkwan1
-[issues]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template/issues
 [kotlin]: https://kotlinlang.org
-[slack]: https://surveys.jetbrains.com/s3/kotlin-slack-sign-up
 [template]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template
