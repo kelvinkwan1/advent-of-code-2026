@@ -1,27 +1,14 @@
-import kotlin.math.min
-
 fun main() {
   fun part1(input: List<String>): Long {
-    val program = input.single().toCharArray()
-    val fromTos =
-      program.mapIndexed { index, ch -> "$ch${program[min(program.size - 1, index + 1)]}" }
-        .dropLast(1)
+    val program = ("r" + input.single()).asSequence()
     val waypoints = "roygbv"
-    val waypoints2 = waypoints.repeat(2)
-    val distances = mutableMapOf<String, Int>() // fromTo, distance
-    return waypoints.indexOf(program[0]) + fromTos.sumOf { fromTo ->
-      distances.computeIfAbsent(fromTo) {
-        val from = fromTo[0]
-        val to = fromTo[1]
-        if (from == to) {
-          // transfer to self = full length
-          waypoints.length
-        } else {
-          // distance between fromTo
-          waypoints2.drop(waypoints.indexOf(from)).indexOf(to)
-        }
+    return program.zipWithNext { from, to ->
+      if (from == to) {
+        waypoints.length
+      } else {
+        (waypoints.indexOf(to) - waypoints.indexOf(from)).mod(waypoints.length)
       }
-    }.toLong()
+    }.sumOf { it.toLong() }
   }
 
   fun part2(input: List<String>): Long {
