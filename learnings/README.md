@@ -7,6 +7,7 @@ Short, readable notes capturing problem-solving patterns, Kotlin idioms, diagram
 | Day | Patterns / Concepts | Key Kotlin Takeaway | Notes |
 | --- | --- | --- | --- |
 | 01 | Frequency counting, Top-K / Bottom-K | `groupingBy().eachCount()`, `sortedByDescending`, `take`, `reduce` vs `fold` | [day01.md](day01.md) |
+| 02 | Modular arithmetic, Greedy invariants, Streaming | `mod()` vs `%`, `zipWithNext { a, b -> }`, `asSequence()`, `sumOf { it.toLong() }` | [day02.md](day02.md) |
 
 ## Topic Cheat Sheets
 

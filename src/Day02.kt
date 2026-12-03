@@ -12,14 +12,18 @@ fun main() {
   }
 
   fun part2(input: List<String>): Long {
-    return 0L
+    val order = "rvbgyo"
+    val newProgram = input.single().toList().sortedBy {
+      order.indexOf(it)
+    }.joinToString(separator = "")
+    return part1(listOf(newProgram))
   }
 
-  // Read the sample input from the `src/Day02_test.txt` file.
+// Read the sample input from the `src/Day02_test.txt` file.
   val testInput = readInput("Day02_test")
   part1(testInput).println()
 
-  // Read the input from the `srcÍ/Day02.txt` file.
+// Read the input from the `srcÍ/Day02.txt` file.
   val input = readInput("Day02")
   part1(input).println()
   part2(input).println()
