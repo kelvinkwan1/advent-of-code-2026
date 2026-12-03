@@ -1,11 +1,7 @@
 fun main() {
   fun part1(input: List<String>): Long {
     // index of '#' positions only.
-    val hashesRows: List<List<Int>> = buildList<List<Int>> {
-      input.forEach { row ->
-        add(row.mapIndexed { x, ch -> if (ch == '#') x else -1 }.filter { it >= 0 })
-      }
-    }
+    val hashesRows: List<List<Int>> = input.map { row -> row.indices.filter { row[it] == '#' } }
     // Go from left to right, top to bottom. Get a top-left point (x1).
     // Only check forward to avoid duplicate
     // iterate through all # in the same row. then find the one same spacing in Y.
@@ -13,17 +9,16 @@ fun main() {
     hashesRows.forEachIndexed { y1, row ->
       row.forEachIndexed { xIndex, x1 ->
         // x1 is top-left. find all x2 (all the x after this position)
-        val x2s = row.drop(xIndex + 1)
         // find and Test each side length
-        x2s.forEach { x2 ->
+        for (x2Index in xIndex + 1 until row.size) {
+          val x2 = row[x2Index]
           val length = x2 - x1
           // 2 more points to find. They are located in the bottom edge
           val y2 = y1 + length
-          // prevent out of bound
-          if (y2 < hashesRows.size) {
-            if (hashesRows[y2].containsAll(listOf(x1, x2))) {
-              count++
-            }
+          // prevent out of bound. Early break also skip all meaningless condition checks as no square can be formed
+          if (y2 >= input.size) break
+          if (input[y2][x1] == '#' && input[y2][x2] == '#') {
+            count++
           }
         }
       }
