@@ -9,6 +9,7 @@ Short, readable notes capturing problem-solving patterns, Kotlin idioms, diagram
 | 01 | Frequency counting, Top-K / Bottom-K | `groupingBy().eachCount()`, `sortedByDescending`, `take`, `reduce` vs `fold` | [day01.md](day01.md) |
 | 02 | Modular arithmetic, Greedy invariants, Streaming | `mod()` vs `%`, `zipWithNext { a, b -> }`, `asSequence()`, `sumOf { it.toLong() }` | [day02.md](day02.md) |
 | 03 | 2D grid geometry, Canonical symmetry breaking, 90° vector rotation | `indices.filter`, `map` vs `buildList`, indexed `for` + `break`, `&&` bounds ordering | [day03.md](day03.md) |
+| 04 | String periodicity, Wildcard convergence, Two-level short-circuiting | `buildString` + non-local `return`, `chunked`, `getOrNull`, `?: continue`, `for` vs `reduce` | [day04.md](day04.md) |
 
 ## Topic Cheat Sheets
 
