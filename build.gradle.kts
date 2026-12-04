@@ -2,6 +2,10 @@ plugins {
     kotlin("jvm") version "2.4.21"
 }
 
+kotlin {
+    jvmToolchain(21)
+}
+
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 }
