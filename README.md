@@ -25,6 +25,7 @@ Puzzle inputs are placed in `src/DayXX.txt` (and optional sample inputs in `src/
 | 02 | [`Day02.kt`](src/Day02.kt) | ⭐⭐ | Modular arithmetic, Greedy invariants | [`day02.md`](learnings/day02.md) |
 | 03 | [`Day03.kt`](src/Day03.kt) | ⭐⭐ | 2D grid geometry, Symmetry breaking, 90° rotation | [`day03.md`](learnings/day03.md) |
 | 04 | [`Day04.kt`](src/Day04.kt) | ⭐⭐ | String periodicity, Wildcard convergence, Short-circuiting | [`day04.md`](learnings/day04.md) |
+| 05 | [`Day05.kt`](src/Day05.kt) | ⭐⭐ | Implicit-graph BFS, State deduplication, Parse-once closures | [`day05.md`](learnings/day05.md) |
 
 ## Structure
 

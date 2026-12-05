@@ -16,8 +16,8 @@ fun main() {
   fun part1Bfs(input: List<String>): Long {
     val visited = mutableSetOf(0L)
     var pending: Set<Long> = setOf(0L)
-    val buttons = (listOf("") + input.single().replace("[\\[\\]]".toRegex(), "")
-      .split(" ")).map { it.toButtonOp() }
+    val buttons = input.single().replace("[\\[\\]]".toRegex(), "")
+      .split(" ").map { it.toButtonOp() }
     repeat(3) {
       val newSet = buildSet<Long> {
         for (current in pending) {
@@ -35,10 +35,9 @@ fun main() {
   fun part2(input: List<String>): Long {
     val visited = mutableSetOf(0L)
     var pending: Set<Long> = setOf(0L)
-    val buttons = (listOf("") + input.single().replace("[\\[\\]]".toRegex(), "")
-      .split(" ")).map { it.toButtonOp() }
-    while (true) {
-      if (pending.isEmpty()) break
+    val buttons = input.single().replace("[\\[\\]]".toRegex(), "")
+      .split(" ").map { it.toButtonOp() }
+    while (pending.isNotEmpty()) {
       pending = buildSet {
         for (p in pending) {
           for (b in buttons) {

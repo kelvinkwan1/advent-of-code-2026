@@ -10,6 +10,7 @@ Short, readable notes capturing problem-solving patterns, Kotlin idioms, diagram
 | 02 | Modular arithmetic, Greedy invariants, Streaming | `mod()` vs `%`, `zipWithNext { a, b -> }`, `asSequence()`, `sumOf { it.toLong() }` | [day02.md](day02.md) |
 | 03 | 2D grid geometry, Canonical symmetry breaking, 90° vector rotation | `indices.filter`, `map` vs `buildList`, indexed `for` + `break`, `&&` bounds ordering | [day03.md](day03.md) |
 | 04 | String periodicity, Wildcard convergence, Two-level short-circuiting | `buildString` + non-local `return`, `chunked`, `getOrNull`, `?: continue`, `for` vs `reduce` | [day04.md](day04.md) |
+| 05 | Implicit-graph BFS, State deduplication, Mark-on-discover frontier | Parse-once closures (`(Long) -> Long`), `visited.add(x)` `Boolean`, `buildSet`, `when` + lambda gotchas, `all { it.isDigit() }` | [day05.md](day05.md) |
 
 ## Topic Cheat Sheets
 
