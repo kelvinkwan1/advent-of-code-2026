@@ -1,11 +1,12 @@
 fun main() {
   fun part1(input: List<String>): Long {
     return buildSet {
-      val buttons = listOf("") + input.single().replace("[\\[\\]]".toRegex(), "").split(" ")
-      for (i in buttons.indices) {
-        for (j in buttons.indices) {
-          for (k in buttons.indices) {
-            add(0L.operation(buttons[i]).operation(buttons[j]).operation(buttons[k]))
+      val buttons = (listOf("") + input.single().replace("[\\[\\]]".toRegex(), "")
+        .split(" ")).map { it.toButtonOp() }
+      for (b1 in buttons) {
+        for (b2 in buttons) {
+          for (b3 in buttons) {
+            add(0L.let(b1).let(b2).let(b3))
           }
         }
       }
@@ -26,23 +27,42 @@ fun main() {
   part2(input).println()
 }
 
-val arith = listOf('+', '-', '*', '/')
-
-fun Long.operation(button: String): Long {
-  return when {
-    button == "" -> this // no button pushed
-    button[0] == '+' -> this + button.drop(1).toLong()
-    button[0] == '-' -> this - button.drop(1).toLong()
-    button[0] == '*' -> this * button.drop(1).toLong()
-    button[0] == '/' -> this / button.drop(1).toLong()
-    button.length == 1 -> (this.toString() + button).toLong()
-    button.contains("->") -> {
-      val (from, to) = button.split("->")
-      this.toString().replace(from, to).toLong()
+fun String.toButtonOp(): (Long) -> Long {
+  when {
+    this == "" -> return { it } // no button pushed
+    this[0] == '+' -> {
+      val n = drop(1).toLong()
+      return { screen -> screen + n }
     }
 
-    button == "oct" -> "%o".format(this).toLong()
-    button == "bksp" -> if (this < 10) 0L else this.toString().dropLast(1).toLong()
+    this[0] == '-' -> {
+      val n = drop(1).toLong()
+      return { screen -> screen - n }
+    }
+
+    this[0] == '*' -> {
+      val n = drop(1).toLong()
+      return { screen -> screen * n }
+    }
+
+    this[0] == '/' -> {
+      val n = drop(1).toLong()
+      return { screen -> screen / n }
+    }
+
+    this.length == 1 -> return { (it.toString() + this).toLong() }
+    this.contains("->") -> {
+      val (from, to) = this.split("->")
+      return {
+        it.toString().replace(from, to).toLong()
+      }
+    }
+
+    this == "oct" -> return { "%o".format(it).toLong() }
+    this == "bksp" -> return {
+      if (it < 10) 0L else it.toString().dropLast(1).toLong()
+    }
+
     else -> error("unknown op")
   }
 }
