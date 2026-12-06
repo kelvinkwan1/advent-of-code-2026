@@ -1,22 +1,10 @@
 fun main() {
   fun part1(input: List<String>): Long {
-    val lights = mutableMapOf<Int, Light>()
-    input.forEach { line ->
-      val (idStr, adjStr) = line.split("-")
-      val id = idStr.toInt()
-      val adjacents = adjStr.split(",").map { it.toInt() }
-      val light = lights.getOrPut(id) { Light(id) }
-      light.adjacents.addAll(adjacents)
-
-      adjacents.forEach {
-        lights.getOrPut(it) { Light(it) }.adjacents.add(id)
-      }
-    }
+    val lights = parseLights(input)
 
     val corners = lights.values.filter { it.adjacents.size == 2 }
     val edges = lights.values.filter { it.adjacents.size == 3 }
-    // transverse from one corner. pick one side. always go forward through corner or side.
-    // Should reach back the starting node
+    // Traverse from one corner along the perimeter cycle until returning to the start.
     val paths = mutableListOf(corners[0])
     var next = requireNotNull(lights[corners[0].adjacents.first()])
     while (next != corners[0]) {
@@ -26,9 +14,8 @@ fun main() {
         .single { lights[it] != prev && (lights[it]?.adjacents?.size ?: 0) < 4 }
       next = requireNotNull(lights[nextId])
     }
-    // find the 2 middle points between 2 edges. then perform BFS from each point.
-    // the first point they meet is the center of the square
-    // This assumes the edge has single number of elements otherwise there is no answer
+    // Find the two opposite edge midpoints, then run BFS from each;
+    // the first node where both waves meet is the center of the odd-sized square.
     val edgeLength = paths.size / 4
 
     val point1Index = edgeLength / 2
@@ -74,20 +61,40 @@ fun main() {
   }
 
   fun part2(input: List<String>): Long {
+    // Plan: BFS from two adjacent corners to assign local (r, c) coordinates,
+    // then test the 8 square orientations + anchor shift against the target lights.
     return 0L
   }
 
-// Read the sample input from the `src/Day06_test.txt` file.
+  // Read the sample input from the `src/Day06_test.txt` file.
   val testInput = readInput("Day06_test")
   part1(testInput).println()
 
-// Read the input from the `src/Day06.txt` file.
+  // Read the input from the `src/Day06.txt` file.
   val input = readInput("Day06")
   part1(input).println()
   part2(input).println()
 }
 
+private fun parseLights(input: List<String>): Map<Int, Light> {
+  val lights = mutableMapOf<Int, Light>()
+  input.forEach { line ->
+    val (idStr, adjStr) = line.split("-")
+    val id = idStr.toInt()
+    val adjacents = adjStr.split(",").map { it.toInt() }
+    val light = lights.getOrPut(id) { Light(id) }
+    light.adjacents.addAll(adjacents)
+
+    adjacents.forEach {
+      lights.getOrPut(it) { Light(it) }.adjacents.add(id)
+    }
+  }
+  return lights
+}
+
 private class Light(val id: Int) {
 
   val adjacents = mutableSetOf<Int>()
+
+  override fun toString(): String = id.toString()
 }

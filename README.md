@@ -26,6 +26,7 @@ Puzzle inputs are placed in `src/DayXX.txt` (and optional sample inputs in `src/
 | 03 | [`Day03.kt`](src/Day03.kt) | ⭐⭐ | 2D grid geometry, Symmetry breaking, 90° rotation | [`day03.md`](learnings/day03.md) |
 | 04 | [`Day04.kt`](src/Day04.kt) | ⭐⭐ | String periodicity, Wildcard convergence, Short-circuiting | [`day04.md`](learnings/day04.md) |
 | 05 | [`Day05.kt`](src/Day05.kt) | ⭐⭐ | Implicit-graph BFS, State deduplication, Parse-once closures | [`day05.md`](learnings/day05.md) |
+| 06 | [`Day06.kt`](src/Day06.kt) | ⭐ | Grid graph degrees, Dual & multi-source BFS, Manhattan geometry | [`day06.md`](learnings/day06.md) |
 
 ## Structure
 
